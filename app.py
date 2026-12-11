@@ -46,10 +46,12 @@ def index():
     signups = load_json(SIGNUP_FILE, [])
 
     # 关键词搜索：匹配活动名称或简介，空关键词视为不过滤
+    # 统一转小写比较，避免英文大小写导致搜不到（审查意见 1）
     keyword = request.args.get("q", "").strip()
     if keyword:
+        kw = keyword.lower()
         activities = [a for a in activities
-                      if keyword in a.get("name", "") or keyword in a.get("intro", "")]
+                      if kw in a.get("name", "").lower() or kw in a.get("intro", "").lower()]
 
     # 统计每个活动的报名人数，传给模板显示
     counts = {}
