@@ -1,8 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="card" style="text-align:center; padding:60px;">
-    <h1 style="color:#c62828;">404</h1>
-    <p>哎呀，你访问的活动不存在或已被删除。</p>
-    <a class="btn" href="{{ url_for('index') }}">返回活动列表</a>
+<div class="card" style="text-align:center; padding:60px 40px;">
+    <h1 style="font-size:64px; margin:0; color:#c62828;">404</h1>
+    <h2 style="margin:12px 0 8px; color:#333;">这个页面好像走丢了 🧭</h2>
+    <p style="color:#666; line-height:1.9;">
+        你访问的地址不存在，可能是活动已经结束、链接输错了一个字符，<br>
+        或者这个页面被主办方撤下了。
+    </p>
+    <p style="color:#666;">
+        别着急，你可以：<br>
+        ① 回到 <a class="btn" href="{{ url_for('index') }}" style="margin:8px;">活动列表</a>
+        看看最近还有哪些活动<br>
+        ② 如果是活动编号的问题，注意编号是数字，比如 /activity/1
+    </p>
 </div>
 {% endblock %}
